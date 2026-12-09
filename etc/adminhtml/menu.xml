@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Loki_AdminSearchSynonyms::search_synonyms"
+             title="Search Synonyms (Loki)"
+             translate="title"
+             module="Loki_AdminSearchSynonyms"
+             sortOrder="51"
+             parent="Magento_Backend::marketing_seo"
+             action="loki_search_synonyms/index/index"
+             resource="Magento_Search::synonyms"/>
+    </menu>
+</config>

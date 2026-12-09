@@ -1,0 +1,9 @@
+{
+    "module_name": "Loki_AdminSearchSynonyms",
+    "composer_name": "loki/magento2-admin-search-synonyms",
+    "sequence": [
+        "Loki_AdminComponents",
+        "Magento_Backend",
+        "Magento_Search"
+    ]
+}
