@@ -248,7 +248,7 @@ test.describe('Loki search synonyms pages have parity with the core search_synon
         await lokiSearch(page, marker);
         await lokiSort(page, 'group_id', 'DESC');
         await lokiGrid(page).getByRole('button', {name: /Default View/}).click();
-        await lokiGrid(page).getByRole('link', {name: 'Save View As...'}).click();
+        await lokiGrid(page).getByRole('button', {name: 'Save View As...'}).click();
         await lokiGrid(page).getByRole('textbox', {name: 'New View', exact: true}).fill(marker);
         await lokiUpdate(page, () => lokiGrid(page).getByRole('textbox', {name: 'New View', exact: true}).press('Enter'));
         await expect(lokiGrid(page).locator('[data-role="active-view"]')).toHaveText(marker);
