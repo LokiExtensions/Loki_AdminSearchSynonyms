@@ -6,6 +6,8 @@ use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\Controller\ResultInterface;
+use Magento\Framework\Controller\ResultFactory;
+use Magento\Framework\Module\Manager;
 use Magento\Framework\Registry;
 use Magento\Framework\View\Result\Page;
 use Magento\Search\Api\SynonymGroupRepositoryInterface;
@@ -19,12 +21,19 @@ class Form extends Action implements HttpGetActionInterface
         Context $context,
         private readonly SynonymGroupRepositoryInterface $synonymGroupRepository,
         private readonly Registry $registry,
+        private readonly Manager $moduleManager,
     ) {
         parent::__construct($context);
     }
 
     public function execute(): ResultInterface
     {
+        foreach (['Loki_AdminComponents', 'Loki_Components', 'Magento_Search', 'Magento_Ui'] as $module) {
+            if (!$this->moduleManager->isEnabled($module)) {
+                return $this->resultFactory->create(ResultFactory::TYPE_RAW)->setHttpResponseCode(404);
+            }
+        }
+
         $groupId = (int)$this->getRequest()->getParam('group_id');
         $synonymGroup = $this->synonymGroupRepository->get($groupId);
         if ($groupId > 0 && !$synonymGroup->getGroupId()) {

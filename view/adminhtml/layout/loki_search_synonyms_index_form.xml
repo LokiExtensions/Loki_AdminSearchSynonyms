@@ -8,6 +8,8 @@
                     <argument name="ui_component" xsi:type="string">search_synonyms_form</argument>
                     <argument name="ui_component_route" xsi:type="string">search/synonyms</argument>
                     <argument name="acl_resource" xsi:type="string">Magento_Search::synonyms</argument>
+                    <argument name="save_acl_resource" xsi:type="string">Magento_Search::synonyms</argument>
+                    <argument name="delete_acl_resource" xsi:type="string">Magento_Search::synonyms</argument>
                     <argument name="index_url" xsi:type="string">loki_search_synonyms/index/index</argument>
                 </arguments>
             </block>

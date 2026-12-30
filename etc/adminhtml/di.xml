@@ -1,5 +1,13 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Loki\AdminSearchSynonyms\Controller\Adminhtml\Index\Form">
+        <arguments>
+            <argument name="synonymGroupRepository" xsi:type="object">Magento\Search\Api\SynonymGroupRepositoryInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Loki\AdminComponents\UiComponent\FormDefinitionProvider">
+        <plugin name="loki_search_synonyms_recover_form_data" type="Loki\AdminSearchSynonyms\Plugin\RecoverFormData"/>
+    </type>
     <type name="Loki\AdminComponents\UiComponent\UiUrlRewriter">
         <arguments>
             <argument name="rewrites" xsi:type="array">
