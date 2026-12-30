@@ -12,3 +12,7 @@ bin/magento module:enable Loki_AdminSearchSynonyms
 
 ## Permissions
 The grid and form require the ACL resource `Magento_Search::synonyms`, like the core pages.
+
+## Parity test coverage
+
+[`stories/search-synonyms-parity.md`](stories/search-synonyms-parity.md) maps acceptance scenarios to tests in `Test/Playwright/search-synonyms-parity.spec.ts` and to integration tests. Two browser tests for the recovery of rejected input are marked `fixme`; that behavior is covered by integration tests only.

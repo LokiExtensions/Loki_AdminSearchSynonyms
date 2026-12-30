@@ -45,17 +45,31 @@ export async function waitForLokiForm(page: Page): Promise<void> {
     });
 }
 
+export async function waitForLokiGridIdle(page: Page): Promise<void> {
+    await page.waitForFunction(() => {
+        const grid = document.querySelector('.loki-grid') as (Element & {
+            _x_dataStack?: Array<{loading?: boolean}>;
+        }) | null;
+        return !!grid && Array.isArray(grid._x_dataStack) && grid._x_dataStack.length > 0 && grid._x_dataStack[0].loading !== true;
+    });
+}
+
 export async function lokiUpdate(page: Page, action: () => Promise<unknown>): Promise<void> {
+    await waitForLokiGridIdle(page);
     const response = page.waitForResponse(
         response => response.url().includes('/loki_components/index/html/') && response.request().method() === 'POST'
     );
     await action();
     expect((await response).status()).toBe(200);
-    await page.waitForTimeout(100);
+    await waitForLokiGridIdle(page);
 }
 
 export async function lokiSearch(page: Page, keyword: string): Promise<void> {
     const search = lokiGrid(page).locator('#grid-search');
+    await waitForLokiGridIdle(page);
+    if ((await search.inputValue()) === keyword) {
+        return;
+    }
     await search.fill(keyword);
     await lokiUpdate(page, () => search.press('Enter'));
     await expect(lokiGrid(page).locator('#grid-search')).toHaveValue(keyword);
