@@ -218,7 +218,7 @@ test.describe('Loki search synonyms pages have parity with the core search_synon
         await expect.poll(() => lokiRowIds(page)).toEqual([ids[1]]);
         await lokiGrid(page).locator('[data-role="export-toggle"]').click();
         const downloadPromise = page.waitForEvent('download');
-        await lokiGrid(page).getByRole('link', {name: 'Excel XML', exact: true}).click();
+        await lokiGrid(page).getByRole('button', {name: 'Excel XML', exact: true}).click();
         const download = await downloadPromise;
         const stream = await download.createReadStream();
         expect(stream).toBeTruthy();
